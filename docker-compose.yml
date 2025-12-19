@@ -2,12 +2,12 @@ version: '2.1'
 
 services:
   packet-forwarder:
-    image: ghcr.io/helium/packet-forwarder:latest
+    image: helium/packet-forwarder:latest
     restart: always
     privileged: true
     devices:
       - "/dev/spidev0.0:/dev/spidev0.0"
-      - "/dev/gpiochip0:/dev/gpiochip0"
+      - "/dev/gpiomem:/dev/gpiomem"
     environment:
       MODEL: "RAK2287"
       INTERFACE: "SPI"
@@ -16,7 +16,7 @@ services:
       - pktfwd:/var/pktfwd
 
   mux:
-    image: ghcr.io/helium/gwmp-mux:latest
+    image: helium/gwmp-mux:latest
     restart: always
     depends_on:
       - packet-forwarder
@@ -24,7 +24,7 @@ services:
       - "1680:1680/udp"
 
   gateway-service:
-    image: ghcr.io/helium/gateway-rs:latest
+    image: helium/gateway-rs:latest
     restart: always
     depends_on:
       - mux
@@ -39,3 +39,4 @@ services:
 volumes:
   pktfwd:
   gateway-data:
+  
